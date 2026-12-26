@@ -1,0 +1,88 @@
+/* Live Studio diagnostics. Desktop-sized type independent of the 16:9 canvas. */
+#liveDiagnostics{
+  position:fixed;inset:0 0 0 auto;width:min(100%,590px);height:100%;height:100dvh;
+  max-width:none;max-height:none;margin:0;padding:0;overflow:hidden;
+  border:0;border-left:var(--hair,1px solid #fff2);color:#fafafd;
+  background:linear-gradient(145deg,#262a34fa,#151720fa 58%,#101116fc);
+  box-shadow:-20px 0 80px #0007;backdrop-filter:blur(36px) saturate(130%);
+  font:500 clamp(14px,1.05vw,18px)/1.4 Inter,"Noto Sans JP",sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:-.015em;
+  --ld-sub:#c0c4cf;--ld-faint:#fff2;--ld-ice:#a6d6ff;
+}
+#liveDiagnostics::backdrop{background:#04061090}
+#liveDiagnostics[open]{animation:ld-in .42s cubic-bezier(.18,.78,.25,1) both}
+#liveDiagnostics[open]::backdrop{animation:ld-dim .42s ease-out both}
+#liveDiagnostics[data-closing]{animation:ld-out .32s cubic-bezier(.64,.05,.78,.38) both}
+#liveDiagnostics[data-closing]::backdrop{animation:ld-clear .32s ease-in both}
+@keyframes ld-in{from{transform:translateX(102%)}to{transform:none}}
+@keyframes ld-out{from{transform:none}to{transform:translateX(102%)}}
+@keyframes ld-dim{from{opacity:0}to{opacity:1}}
+@keyframes ld-clear{from{opacity:1}to{opacity:0}}
+#liveDiagnostics .ldShell{height:100%;display:flex;flex-direction:column;padding:26px 24px 16px;min-height:0;gap:16px}
+#liveDiagnostics .ldHead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+#liveDiagnostics h2,#liveDiagnostics h3,#liveDiagnostics p,#liveDiagnostics dl,#liveDiagnostics dd{margin:0}
+#liveDiagnostics .ldEyebrow{display:block;color:var(--ld-ice);font-size:.73em;font-weight:690;letter-spacing:.11em;text-transform:uppercase;margin-bottom:4px}
+#liveDiagnostics h2{font-size:clamp(28px,2.1em,48px);line-height:1.04;letter-spacing:-.05em;font-weight:680}
+#liveDiagnostics .ldStation{color:var(--ld-sub);font-size:.93em;margin-top:8px;overflow-wrap:anywhere}
+#liveDiagnostics .ldClose{
+  align-self:flex-start;width:40px;height:40px;display:grid;place-content:center;
+  border:1px solid var(--ld-faint);border-radius:50%;background:#fff1;flex:none
+}
+#liveDiagnostics .ldClose svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+#liveDiagnostics .ldTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px;gap:2px;background:#ffffff13;border-radius:13px}
+#liveDiagnostics [role=tab]{min-height:38px;border-radius:10px;font-weight:620;font-size:.91em;white-space:nowrap;color:#e3e6ee;transition:background .16s,color .16s}
+#liveDiagnostics [role=tab][aria-selected=true]{background:#f0f3fa;color:#1d212a}
+#liveDiagnostics :is(button:not([aria-selected=true]),summary):hover{background-color:#ffffff20}
+#liveDiagnostics :is(button,summary,[role=tabpanel]):focus-visible{outline:2px solid #a6d6ff;outline-offset:-2px}
+#liveDiagnostics .ldScroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff45 transparent;padding-right:4px}
+#liveDiagnostics [role=tabpanel]{outline-offset:-2px;padding:1px 1px 10px;border-radius:9px}
+#liveDiagnostics .ldSource{color:var(--ld-sub);font-size:.87em;margin:1px 2px 12px}
+#liveDiagnostics .ldOverview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 17px;background:#131723a0;border:1px solid #fff1;border-radius:14px;padding:12px 0}
+#liveDiagnostics .ldOverview>div{min-width:0;padding:0 13px;border-left:1px solid var(--ld-faint)}
+#liveDiagnostics .ldOverview>div:first-child{border-left:0}
+#liveDiagnostics .ldOverview dt{font-size:.77em;color:var(--ld-sub);margin-bottom:3px}
+#liveDiagnostics .ldOverview dd{font-weight:680;font-size:clamp(15px,1.27em,24px);letter-spacing:-.035em;overflow-wrap:anywhere}
+#liveDiagnostics details{background:#ffffff0d;border:1px solid #ffffff0a;border-radius:13px;margin-bottom:8px;overflow:hidden}
+#liveDiagnostics summary{display:flex;align-items:center;gap:9px;list-style:none;min-height:43px;padding:10px 13px;font-weight:630;cursor:pointer;transition:background .16s}
+#liveDiagnostics summary::-webkit-details-marker{display:none}
+#liveDiagnostics summary::before{content:"";width:6px;height:6px;flex:none;border-top:2px solid #bfc4d2;border-right:2px solid #bfc4d2;transform:rotate(45deg);transition:transform .16s;margin-right:3px}
+#liveDiagnostics details[open] summary::before{transform:rotate(135deg)}
+#liveDiagnostics summary small{font-size:.83em;color:var(--ld-sub);text-align:right;font-weight:500;margin-left:auto}
+#liveDiagnostics .ldValues{padding:0 13px 9px}
+#liveDiagnostics .ldSignal{display:grid;grid-template-columns:minmax(135px,41%) minmax(0,1fr);align-items:center;gap:15px;padding:3px 0 4px}
+#liveDiagnostics .ldIq{
+  display:block;width:100%;height:auto;aspect-ratio:1;background:radial-gradient(circle,#182534,#0d121d);
+  border:1px solid #9bd1ff25;border-radius:12px
+}
+#liveDiagnostics .ldAxes{fill:none;stroke:#9eb3ca29;stroke-width:1}
+#liveDiagnostics .ldAxisLabel,#liveDiagnostics .ldEmptyIq{fill:var(--ld-sub);font:500 11px Inter,"Noto Sans JP",sans-serif}
+#liveDiagnostics .ldIdeal{fill:none;stroke:#f5cf936b;stroke-width:1}
+#liveDiagnostics .ldPoints{fill:none;stroke:#86eaff;stroke-opacity:.64;stroke-width:2.55;stroke-linecap:round}
+#liveDiagnostics .ldSignal .ldRows>div:nth-child(-n+2) dd{color:#a3e7ff;font-weight:670}
+#liveDiagnostics .ldBerNote{color:var(--ld-sub);font-size:.81em;margin:3px 0 4px}
+#liveDiagnostics .ldRows>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 1px;border-top:1px solid #ffffff14;font-size:.93em}
+#liveDiagnostics .ldRows dt{color:var(--ld-sub)}
+#liveDiagnostics .ldRows dd{text-align:right;overflow-wrap:anywhere;min-width:0;max-width:64%}
+#liveDiagnostics .ldNote{color:var(--ld-sub);font-size:.89em;padding:8px 0 5px}
+#liveDiagnostics .ldTable{width:100%;border-collapse:collapse;text-align:right;font-size:.86em}
+#liveDiagnostics .ldTable :is(th,td){padding:7px 3px;border-top:1px solid #ffffff14}
+#liveDiagnostics .ldTable th{font-weight:550;color:var(--ld-sub)}
+#liveDiagnostics .ldTable :is(th,td):nth-child(-n+2){text-align:left}
+#liveDiagnostics .ldTable td:first-child{color:var(--ld-ice)}
+#liveDiagnostics .ldChanges :is(th,td):nth-child(n+2){text-align:right}
+#liveDiagnostics .ldChanges td:last-child{font-weight:670}
+#liveDiagnostics .ldChanges td:first-child{overflow-wrap:anywhere}
+#liveDiagnostics .ldFooter{padding-top:11px;border-top:1px solid var(--ld-faint);color:var(--ld-sub);font-size:.83em}
+@media(max-width:480px){
+  #liveDiagnostics .ldShell{padding:19px 14px 12px;gap:12px}
+  #liveDiagnostics .ldTabs{grid-template-columns:minmax(0,1fr) minmax(0,1.13fr) repeat(3,minmax(0,1fr))}
+  #liveDiagnostics [role=tab]{min-height:35px;font-size:clamp(9px,3vw,13px)}
+  #liveDiagnostics .ldOverview>div{padding:0 9px}
+  #liveDiagnostics .ldSignal{grid-template-columns:minmax(108px,39%) minmax(0,1fr);gap:10px}
+  #liveDiagnostics .ldSignal .ldRows>div{padding-block:6px;gap:5px;font-size:.86em}
+}
+@media(max-width:340px){#liveDiagnostics .ldSignal{grid-template-columns:1fr}#liveDiagnostics .ldIq{max-width:158px}}
+@media(prefers-reduced-motion:reduce){
+  #liveDiagnostics[open],#liveDiagnostics[open]::backdrop,#liveDiagnostics[data-closing],#liveDiagnostics[data-closing]::backdrop{animation:none}
+  #liveDiagnostics *{transition:none!important}
+}

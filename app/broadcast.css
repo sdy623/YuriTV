@@ -1,0 +1,291 @@
+/* Broadcast reading uses the viewport, not the letterboxed video canvas. */
+#canvas:has(#bml:not([hidden])){overflow:visible}
+#canvas #bml{
+  inset:50% auto auto 50%;width:100vw;height:100vh;
+  transform:translate(-50%,-50%) scale(calc(1 / var(--scale)));
+  font-size:clamp(15px,min(1.31vw,2.18vh),40px);line-height:1.35;letter-spacing:-.021em;
+  display:flex;align-items:center;justify-content:flex-end;gap:1.05em;padding:2.5vh 2.35vw;
+  outline:0;background:linear-gradient(90deg,#03040b20,#04050b69 40%,#05070dcc);isolation:isolate;
+}
+#bml button{transition:background .19s,color .19s,scale .2s var(--side-ease)}
+#bml button:active{scale:.96}
+#bml button:hover{background-color:#ffffff21}
+#bml button:focus-visible{outline-offset:-2px}
+#bml svg{pointer-events:none}
+.dataPanel,#dataRemote{
+  border-radius:1.72em;background:var(--panel-bg);backdrop-filter:blur(42px) saturate(140%);
+  box-shadow:var(--panel-shadow),0 12px 48px #0004;overflow:hidden
+}
+.dataPanel{display:flex;flex-direction:column;width:min(100%,37em);height:100%;max-height:51em;
+  padding:1.24em 1.35em .95em;gap:.9em;position:relative;min-width:0;isolation:isolate}
+.dHead{gap:.72em}
+.dHead .logo{width:3.22em;height:2.23em;object-fit:contain;background:white;border-radius:.48em;padding:.32em}
+.dHead h2{font-size:1.29em;line-height:1.19;font-weight:665;letter-spacing:-.04em}
+.dHead small{font-size:.85em;color:#ffffffc7}
+.dHead button,.dataFoot button{border-radius:3em;background:#ffffff19;display:flex;gap:.22em;align-items:center;justify-content:center;height:2.25em;padding:0 .9em;font-weight:575}
+.dHead button{width:2.25em;flex:none;padding:0}
+.dHead button.stationToggle,.dHead button.remoteToggle{margin-left:auto}
+.dHead button.stationToggle{font-weight:760}
+.stationToggle+.remoteToggle{margin-left:0!important}
+.dHead button[aria-expanded=true]{color:#181b22;background:white}
+.dataPanel nav{background:#08091245;box-shadow:inset 0 0 0 1px #ffffff16;border-radius:1.65em;padding:.26em;gap:.12em}
+.dataPanel nav button{flex:1;justify-content:center;gap:.44em;padding:.65em .48em;border-radius:2em;font-size:.89em;font-weight:590;white-space:nowrap}
+.dataPanel nav i,.padColors i{display:block;width:.7em;height:.7em;border-radius:50%;box-shadow:0 2px 7px #0002}
+.dataPanel nav button[aria-pressed=true]{background:#ffffff35;box-shadow:inset 0 0 0 1px #ffffff29,0 1px 6px #0002}
+#dataBody{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+#archiveList,#articleText,#wxScroll,#wxResults{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;position:relative;overscroll-behavior:contain;scrollbar-color:#ffffff42 transparent}
+#archiveList button,#wxResults button{width:100%;text-align:left;gap:.94em;font-size:1em;border-radius:.85em;padding:.72em .96em;background:#ffffff0e;margin-bottom:.4em;min-height:3em;font-weight:545}
+#archiveList button[aria-pressed=true],#wxResults button[aria-pressed=true]{background:white;color:#13151b}
+#archiveList button svg,#wxResults svg{margin-left:auto;width:1em}
+#archiveList button small{opacity:.65;font-weight:625;font-variant-numeric:tabular-nums}
+#archiveList img{width:6.4em;height:3.6em;object-fit:cover;border-radius:.52em}
+#articleText img{display:block;width:100%;max-height:40%;object-fit:contain;background:#08080b55;border-radius:.95em;margin-bottom:1.25em}
+#articleText small{color:var(--ice);font-size:.9em}
+#articleText h3{font-size:1.35em;margin:.28em 0 .74em;letter-spacing:-.03em}
+#articleText p{white-space:pre-wrap;font-size:1.06em;line-height:1.72;padding-right:.6em;user-select:text}
+.dataFoot{gap:.62em;font-size:.92em;font-weight:515;color:#ffffffe6;border-top:1px solid #ffffff20;padding-top:.8em}
+.dataFoot small{margin-left:auto;font-size:.9em;color:#ffffffc2}
+/* A real set of buttons and a swipe surface share one input route. */
+#dataRemote{
+  display:flex;flex:none;flex-direction:column;gap:.95em;width:11.3em;padding:.96em;
+  font-size:clamp(14px,min(1.34vw,2.65vh),42px);border-radius:2.38em;
+  background:linear-gradient(150deg,#36373ce6,#15161ae6);border:1px solid #ffffff27;
+  transition:scale .4s var(--side-ease),opacity .24s,display .35s allow-discrete;
+}
+#dataRemote[inert]{display:none;scale:.93;opacity:0;pointer-events:none}
+@starting-style{#dataRemote:not([inert]){scale:.93;opacity:0}}
+#dataRemote button{display:grid;place-items:center;min-width:0;border-radius:5em;background:#1112189e;box-shadow:inset 0 0 0 1px #ffffff0e}
+#dataRemote button:hover{background:#555965}
+.padHead,.padColors{display:flex;align-items:center;justify-content:space-between}
+#dataRemote .padHide{display:none}
+.padHead button{width:2.4em;aspect-ratio:1}
+#dataRemote .padD{color:#13151c;background:#f6f6fb;font-size:1.02em;font-weight:740;line-height:1}
+.directionPad{position:relative;aspect-ratio:1;background:#0d0e13c9;box-shadow:inset 0 1px 6px #0008,0 1px 1px #fff3;
+  border-radius:50%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);touch-action:none}
+#dataRemote .directionPad button{background:none;box-shadow:none}
+#dataRemote .directionPad button:is(:active,:hover){background:#ffffff24}
+.directionPad svg{width:1.38em;stroke-width:2.5}
+.directionPad .up{grid-column:2}.directionPad .up svg{rotate:-90deg}
+.directionPad .left{grid-area:2/1}.directionPad .left svg{rotate:180deg}
+.directionPad .right{grid-area:2/3}.directionPad .down{grid-area:3/2}.directionPad .down svg{rotate:90deg}
+#dataRemote .directionPad .padOK{grid-area:2/2;margin:-.55em;background:#ffffff1a;font-size:.9em;font-weight:635;box-shadow:inset 0 0 0 1px #fff2}
+#dataRemote .padColors button{gap:.2em;padding:.56em .4em .4em;min-width:2.12em;background:#11111469}
+.padColors small{font-size:.76em;font-weight:610;color:#fffe}
+.padNumbers{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em}
+.padNumbers button{font-size:1.06em;font-weight:570;height:2.33em}
+.padNumbers svg{width:1.03em;height:1.03em}
+.savedWeather .padColors{display:none}
+/* Weather. The sky follows the selected forecast interval, not the PC clock. */
+#bml:not([data-sky=plain]) .dataPanel{
+  background:radial-gradient(ellipse at 80% 10%,var(--light),transparent 55%),linear-gradient(168deg,var(--zenith),var(--horizon) 62%,#142a46);
+  box-shadow:var(--panel-shadow),inset 0 0 0 1px #ffffff22,0 24px 80px #0005
+}
+#bml[data-sky=night]{--light:#5973a39e;--zenith:#0b1733;--horizon:#355682}
+#bml[data-sky=clear]{--light:#c3e8ff52;--zenith:#09579a;--horizon:#478dbe}
+#bml[data-sky=cloudy],#bml[data-sky=snow]{--light:#c7d9e329;--zenith:#304864;--horizon:#63829b}
+#bml[data-sky=rain]{--light:#7591a54a;--zenith:#2b384e;--horizon:#3b526c}
+#bml:not([data-sky=plain]) .dataPanel:before{
+  content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse 58% 15% at 7% 39%,#e0eaff4d,transparent),radial-gradient(ellipse 55% 18% at 95% 45%,#f2f6ff39,transparent)
+}
+#bml[data-sky=night] .dataPanel:after{
+  content:"";position:absolute;top:0;left:0;right:0;height:56%;pointer-events:none;z-index:-1;opacity:.46;
+  background:radial-gradient(circle at 11% 19%,#fff 0 .8px,transparent 1.4px) 0 0/8.9em 7.2em,radial-gradient(circle at 79% 68%,#fff 0 .65px,transparent 1.3px) 0 0/4.9em 9.8em;
+  mask-image:linear-gradient(transparent,#000 32%,transparent)
+}
+/* Weather ambience sits behind the text and never affects the satellite artwork. */
+.weatherCanvas{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  animation:revealWeather .64s ease-out both
+}
+@keyframes revealWeather{from{opacity:0}to{opacity:1}}
+/* Cap the particle surface independently of the 4K interface. The scene
+   remains behind the sheet, outside its transform, even during reversal. */
+.weatherCanvas:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,#0011210a,#081b3233 52%,#06152e7d)
+}
+@media(min-width:1600px),(min-height:1100px){
+  .weatherCanvas{width:50%;height:50%;transform-origin:top left;transform:scale(2)}
+}
+@media(min-width:3100px){
+  .weatherCanvas{width:33.3334%;height:33.3334%;transform:scale(3)}
+}
+.receiverMode #canvas #bml.savedWeather .dataPanel[data-ambience=canvas]{
+  background:linear-gradient(160deg,#11243d8f,#0b1a32ac);
+  backdrop-filter:blur(22px) saturate(125%);
+  box-shadow:inset 0 0 0 1px #ffffff38,0 1.1em 4em #08163236;
+}
+.dataPanel[data-ambience=canvas]:before,.dataPanel[data-ambience=canvas]:after{animation:none!important;opacity:0!important}
+.receiverMode #bml[data-light=night]:not([data-sky=plain]) .dataPanel{--light:#45567d48;--zenith:#141c35;--horizon:#344866}
+.receiverMode #bml[data-sky=storm] .dataPanel{--light:#62759373;--zenith:#171d34;--horizon:#3b435f}
+.receiverMode #bml[data-light=twilight]:not([data-sky=plain]) .dataPanel{--light:#b08ba34d;--zenith:#292852;--horizon:#596090}
+.receiverMode #bml:is([data-sky=clear],[data-sky=cloudy],[data-sky=rain],[data-sky=snow]) .dataPanel:before{
+  inset:-8%;opacity:.58;animation:weatherHaze 18s ease-in-out infinite alternate;will-change:transform;
+}
+@keyframes weatherHaze {to{transform:translate3d(5%,-2%,0) scale(1.035)}}
+.receiverMode #bml:is([data-sky=rain],[data-sky=snow]) .dataPanel:after{
+  content:"";pointer-events:none;position:absolute;z-index:-1;inset:-15% 0 35%;opacity:.22;
+  mask-image:linear-gradient(150deg,#000,transparent 63%);animation:weatherFall 6s linear infinite;
+}
+.receiverMode #bml[data-sky=rain] .dataPanel:after{
+  background:repeating-linear-gradient(112deg,transparent 0 43px,#b5d8f477 44px,#b5d8f400 46px 68px);
+}
+.receiverMode #bml[data-sky=snow] .dataPanel:after{
+  background:radial-gradient(circle at 7px 14px,#ecf7ffb8 0 1px,transparent 2px) 0 0 / 47px 58px,
+    radial-gradient(circle at 19px 27px,#ecf7ffb8 0 .7px,transparent 2px) 0 0 / 65px 46px;
+}
+@keyframes weatherFall {to{transform:translate3d(-12px,46px,0)}}
+@media(prefers-reduced-motion:reduce){.receiverMode #bml .dataPanel:before,.receiverMode #bml .dataPanel:after{animation:none!important}}
+#homeWeather{
+  position:absolute;left:var(--margin);top:calc(var(--top-rail) + 3.2 * var(--tab-size));z-index:2;
+  display:flex;align-items:center;gap:.72em;max-width:min(21em,86%);padding:0;
+  font-size:clamp(13px,1.06vw,21px);text-align:left;color:#f8faff;
+  background:none;border:0;box-shadow:none;text-shadow:0 1px 5px #000b,0 2px 16px #0007;
+}
+/* When the brand is in the sidebar, align the place name with the source
+   control. With a floating wordmark, keep the forecast beneath it. */
+@media(min-width:821px){
+  @container(min-width:740px){
+    .desktop #home:not(.libraryClosed) #homeWeather{
+      top:calc(var(--top-rail) + 1.355 * var(--tab-size));translate:0 -50%;
+      max-width:min(21em,calc(50% - var(--margin) - 8 * var(--tab-size)));
+    }
+  }
+}
+#homeWeather .weatherSummaryIcon{filter:drop-shadow(0 1px 4px #0009);font-size:1.42em}
+#homeWeather .weatherSummaryRange{font-size:1.48em;letter-spacing:-.04em;white-space:nowrap}
+.weatherSummaryIcon{display:grid;place-items:center;width:2.1em;flex:none;color:#bedbff}
+.weatherSummaryIcon svg,.weatherSummaryIcon img{display:block;width:1.75em;height:1.75em;object-fit:contain}
+.weatherSummaryText{display:grid;min-width:0;row-gap:.13em}
+.weatherSummaryText :is(b,small){overflow-wrap:anywhere;text-wrap:pretty;line-height:1.26}
+.weatherSummaryText b{font-size:1.03em;font-weight:645}
+.weatherSummaryText small{font-size:.86em;color:#d3e5fa}
+.weatherSummaryText .weatherSummaryRange{font-weight:650;font-variant-numeric:tabular-nums}
+.weatherSummaryText .weatherSummaryReceipt{font-size:.76em;color:#b3c4da;margin-top:.24em;display:flex;flex-wrap:wrap;column-gap:.42em;row-gap:.15em}
+.weatherSummaryReceipt span+span::before{content:'·';margin-right:.42em}
+#home:has(#channelPage:not([hidden])) #homeWeather{visibility:hidden}
+#tvWeather{display:none;position:absolute;top:var(--epg-top);right:var(--epg-inset);z-index:5;
+  width:2.55em;height:2.55em;place-items:center;border-radius:28%;color:#e7f4ff;background:#272a37ad;
+  backdrop-filter:blur(24px);font-size:clamp(16px,1.5vw,48px);box-shadow:inset 0 0 0 1px #cce0ff30;
+}
+.tv #screen:has(#tools:not([hidden])) #tvWeather{display:grid}
+#tvWeather svg{width:1.24em;height:1.24em}
+#homeWeather:focus-visible{outline:none}
+#homeWeather:focus-visible b{text-decoration:underline;text-underline-offset:.16em}
+#homeWeather:is(:hover,:focus-visible) .weatherSummaryIcon{color:white;scale:1.1}
+#tvWeather:focus-visible{outline:2px solid #c1ddff;outline-offset:3px}
+#wxScroll{display:flex;flex-direction:column;gap:.69em;scrollbar-width:thin}
+.receiverMode #bml .dataPanel:has(.wxState){height:min(24em,89vh)}
+.wxState{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;text-align:center;
+  justify-content:safe center;align-items:center;gap:.6em;padding:.55em;}
+.wxAntenna{display:grid;place-items:center;width:3.05em;height:3.05em;border-radius:1em;
+  background:#82baf322;color:#b6d9ff;box-shadow:inset 0 0 0 1px #b9d7ff22;flex:none}
+.wxAntenna svg{width:1.5em;height:1.5em}
+.wxState h3{margin:0;font-size:1.3em;font-weight:640;letter-spacing:-.025em}
+.wxState p{margin:0;max-width:33ch;color:#d3e1f0;line-height:1.55;font-size:.94em;text-wrap:pretty}
+.wxReceipt{color:#bfcfe1;font-size:.79em;font-variant-numeric:tabular-nums;text-align:center;padding:.34em 0;}
+.wxOutlook .wxReceipt{text-align:left;padding:0}
+.wxAreaChoice{display:inline-flex;align-items:center;gap:.48em;margin-top:.8em;padding:.68em 1em;border-radius:2em;
+  background:#ffffff18;box-shadow:inset 0 0 0 1px #ffffff20;font-weight:620;}
+.wxAreaChoice svg{width:1em;height:1em}
+.wxHero{flex:none;text-align:center;padding:.1em 0 .45em;text-shadow:0 2px 12px #0003}
+#wxPlace{display:inline-flex;align-items:center;gap:.44em;font-size:1.17em;font-weight:600;border-radius:2em;padding:.16em .7em}
+#wxPlace svg{width:.86em;height:.86em}
+.wxTemp{display:flex;gap:1em;justify-content:center;align-items:center;margin:.24em 0}
+.wxTemp strong{font-size:4em;font-weight:325;letter-spacing:-.062em;line-height:1.06}
+.wxTemp div{display:flex;align-items:center;gap:.42em;font-size:1.12em;font-weight:550}
+.wxTime{font-size:.87em;font-weight:490;color:#f2f7ff}
+.wxCard,.wxNote{flex:none;background:#142b4669;border-radius:1.04em;padding:.6em .86em;box-shadow:inset 0 0 0 1px #e6f3ff22}
+.wxCard h3{display:flex;align-items:center;gap:.5em;text-transform:uppercase;letter-spacing:.04em;font-size:.74em;color:#dfedffdd;margin:0;padding-bottom:.56em;border-bottom:1px solid #fff2;font-weight:630}
+.wxCard h3 svg{width:1.12em;height:1.12em}
+.wxHours{display:flex;overflow:auto;scrollbar-width:none;padding-top:.44em;gap:.16em}
+.wxHours button{flex:1 0 3.4em;display:flex;flex-direction:column;align-items:center;gap:.22em;border-radius:.76em;padding:.4em 0}
+.wxHours button[aria-pressed=true]{background:#ffffff32;box-shadow:inset 0 0 0 1px #ffffff50}
+.wxHours small{font-size:.81em;font-weight:525}
+.wxHours strong,.wxDay strong,.wxDay b{font-weight:575}
+.wxIcon{display:block;width:1.67em;height:1.67em;object-fit:contain}
+.wxDay{display:grid;grid-template-columns:2.32em 1.65em 2.12em 3em 2.4em 1fr 2.3em;align-items:center;gap:.28em;min-height:2.15em;font-variant-numeric:tabular-nums}
+.wxDay+.wxDay{border-top:1px solid #ffffff1d}
+.wxDay .wxIcon{width:1.9em;height:1.6em}
+.wxDay small,.wxDay span{color:#d7e4f9}
+.wxDay .wxChance{color:#a1dcff;font-size:.87em;font-weight:640}
+.wxDay span,.wxDay strong{text-align:right}
+.wxDay i{display:block;position:relative;border-radius:1em;height:.33em;background:#101f355e;margin:0 .44em}
+.wxDay em{position:absolute;min-width:.4em;height:100%;border-radius:1em;background:linear-gradient(90deg,#58d7ff,#95e9d5 56%,#ffde84)}
+.wxNote{width:100%;display:flex;align-items:center;gap:.8em;text-align:left;line-height:1.5}
+#wxPlace[data-current],.dataFoot .chosen{background:#ffffff38;box-shadow:inset 0 0 0 2px white}
+.wxPicker{height:100%;display:flex;flex-direction:column;gap:.7em}
+.wxPicker h3{font-size:1.5em;letter-spacing:-.04em;margin:.2em 0 0}
+.wxPicker label{display:flex;gap:.5em;align-items:center;padding:.72em 1em;background:#fff1;border-radius:1.4em}
+.wxPicker label:focus-within{box-shadow:0 0 0 2px var(--ice)}
+#wxQuery{flex:1;min-width:0;outline:0;user-select:text}
+.wxPicker small,#wxStatus{color:#c7cbd3;font-size:.91em}
+#wxStatus{color:var(--ice);margin-top:.43em}
+#wxResults button{display:flex;align-items:center}
+#wxLocate{align-self:flex-start;color:var(--ice);padding:.44em .72em;gap:.5em;border-radius:1.1em;background:#ffffff13}
+#wxLocate svg{width:1em;height:1em}
+#wxForget{color:var(--ice);padding:.5em;align-self:flex-start;border-radius:.6em}
+@media(max-width:749px),(max-height:499px){
+  #dataRemote{position:absolute;right:4vw;top:50%;translate:0 -50%;max-height:95vh;overflow:auto;background:#21242bfa;box-shadow:0 0 0 100vmax #0004}
+  #dataRemote .padHide{display:grid}
+}
+@media(max-width:590px){
+  #canvas #bml{font-size:14px;padding:1.6vh 2vw}
+  .dataPanel{padding:1.04em .88em .88em}
+  .dHead{gap:.45em}.dHead .logo{display:none}
+  .dHead h2{font-size:1.14em}.dHead small{font-size:.78em}
+  .dataPanel nav button{font-size:.82em;padding:.68em .24em;gap:.32em}
+  .wxDay{font-size:.94em;gap:.12em}
+  .dataFoot{font-size:.87em;gap:.3em}
+  .dataFoot button{padding:0 .72em}
+}
+@media(max-height:630px){
+  #canvas #bml{padding:2vh 1.8vw;font-size:14px}
+  .dataPanel{gap:.53em;padding:.68em 1em}
+  .wxTemp strong{font-size:3em}
+  #dataRemote{font-size:clamp(12px,2.45vh,15px)}
+}
+@media(min-aspect-ratio:6/5) and (min-height:660px){
+  #canvas #bml{font-size:clamp(13px,min(1.38vw,2vh),40px)}
+  .dataPanel{gap:.68em}
+  #bml .wxDay{min-height:2.05em}
+}
+/* Fit the station's 16:9 document, not an approximation of the host's layout.
+   Only the video aperture moves; no duplicate video, seek, or second audio. */
+#canvas #bml.nativePage{
+  justify-content:center;background:transparent;translate:0 0;
+}
+#canvas:has(.nativePage:not([hidden])){background:transparent}
+.stationVideo #stage{
+  inset:var(--station-y) auto auto var(--station-x);margin:0;
+  width:var(--station-w);height:var(--station-h)
+}
+#screen.stationVideo #stage{margin:0;width:var(--station-w);height:var(--station-h)}
+.receiverMode #canvas #bml.nativePage{transition:none;translate:none}
+.receiverMode #stationPage{opacity:0;transition:opacity .24s ease}
+.receiverMode .stationVideo #stationPage{opacity:1}
+.receiverMode .stationBar{align-self:center;border-radius:2em;background:#191a20db;padding:.25em .6em}
+.receiverMode #home.weatherBackdrop[hidden]{display:block!important;opacity:1;visibility:visible}
+.receiverMode #screen:has(#home.weatherBackdrop) #canvas{background:transparent}
+.receiverMode #screen:has(#home.weatherBackdrop) #stage{visibility:hidden}
+.receiverMode .stationVideo #stage{border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #ffffff70,0 6px 22px #0005}
+.receiverMode #canvas:has(.savedWeather:not([hidden])){z-index:7}
+.receiverMode #canvas #bml.savedWeather{transition:none;translate:none}
+@media(prefers-reduced-motion:reduce){.receiverMode #stationPage{transition:none}}
+.stationWrap{flex:1;max-width:calc((95vh - 3.95em)*16/9);min-width:0;display:flex;flex-direction:column;gap:.78em}
+.stationFrame{width:100%;position:relative;aspect-ratio:16/9}
+#stationPage{display:block;width:100%;height:100%;position:absolute;inset:0}
+#stationStatus{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:.8em 1.4em;text-align:center;background:#181920e8;box-shadow:var(--panel-shadow);border-radius:1.4em}
+.stationBar{display:flex;align-items:center;justify-content:center;gap:.6em;min-height:2.65em}
+.stationBar button{border-radius:2em;display:flex;align-items:center;justify-content:center;gap:.48em;padding:.64em 1.05em;background:#ffffff21;font-weight:565;min-width:2.6em}
+.stationBar .remoteToggle,.stationBar [data-bkey=x]{padding:.64em}
+.stationBar button[aria-expanded=true]{color:#19191b;background:white}
+.stationBar svg{width:1.25em;height:1.25em}
+.stationBar small{font-size:.92em;color:#c0c0c8;font-weight:555;margin-right:.75em}
+@media(max-width:749px){
+  .stationBar small{display:none}
+  .stationBar button{padding:.6em .9em}
+  .dHead button.stationToggle{width:1.8em}
+}
+@media(prefers-reduced-motion:reduce){#canvas #bml,#bml *{transition:none!important}}

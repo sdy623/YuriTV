@@ -1,0 +1,237 @@
+/* TV-space sheet follows the same 1920 × 1080 coordinate system as the EPG. */
+#tuner{position:absolute;inset:0;z-index:14;background:#0008;backdrop-filter:blur(22px) saturate(.8);display:grid;place-items:center}
+.dvrSheet{position:absolute;top:50%;left:50%;translate:-50% -50%;scale:var(--scale);width:1250px;max-height:970px;border-radius:46px;background:linear-gradient(145deg,#333438f7,#17191efb);border:1px solid #ffffff23;box-shadow:0 48px 150px #0009;display:flex;flex-direction:column;padding:54px 60px;gap:32px;font-size:27px}
+.dvrHead,.dvrHead button,.dvrSheet .option,.planTabs,.planFoot,.fileCard,.planned,.dHead,.dataPanel nav,.dataPanel nav button,#archiveList button,.dataFoot{display:flex;align-items:center}
+.dvrHead,.planFoot,.dataFoot{justify-content:space-between}
+.programSearch{display:flex;align-items:center;gap:13px;margin:0 auto 0 36px;font-size:24px;padding:10px 20px;border-radius:40px;background:#ffffff16}
+.programSearch:hover{background:#ffffff30}
+.programSearch svg{width:27px;height:27px}
+.dvrHead h2{font-size:47px;font-weight:705;line-height:1.12;letter-spacing:-.045em}
+.dvrHead p,.footnote,.planFoot,.dvrSheet .option small,.noPlans p{color:#c2c3ca;font-size:23px;font-weight:460;letter-spacing:-.015em;margin-top:9px}
+.dvrHead button,.dvrSheet .pill{border-radius:50px;background:#ffffff17;padding:14px 23px;font-size:24px;white-space:nowrap}
+.dvrHead button{padding:14px}
+.dvrSheet button{transition:background .15s,scale .2s var(--ease);outline:none}
+.dvrSheet button:hover{background:#ffffff26}
+.dvrSheet button:disabled{opacity:.45;cursor:default}
+.dvrSheet button:focus{background:#fcfcfe;color:#151519;scale:1.012}
+.dvrSheet button:focus small{color:#45454a}
+.dvrSheet button:active{scale:.98}
+.dvrSheet h1{font-size:42px;line-height:1.33;letter-spacing:-.035em;margin:13px 0 22px}
+.dvrSheet article p[lang]{color:#c9cad1;font-size:26px;line-height:1.65}
+.dvrSheet .option{width:100%;gap:22px;text-align:left;padding:21px 26px;border-radius:22px;background:#ffffff0e;font-weight:590;letter-spacing:-.02em;margin-bottom:10px}
+.dvrSheet .option span{min-width:0}
+.dvrSheet .option small{display:block;margin:4px 0 0;font-size:22px}
+.dvrSheet .option svg{width:34px;height:34px;stroke-width:1.9}
+.dvrSheet .red svg,.recIcon svg{color:#ff5a60}
+.dvrSheet .advance svg,.dvrSheet .watch svg{color:#68b3ff}
+.dvrSheet .option:focus svg{filter:brightness(.82)}
+.dvrSheet .footnote,.planFoot{border-top:1px solid #ffffff1a;padding-top:24px;margin:0;line-height:1.5}
+.footnote b{color:#ffbc74;font-weight:550}
+
+/* Details use the viewport rather than scaling 1920px UI down into a narrow
+   PC window. Focus can scroll the body; header and return actions stay put. */
+.dvrSheet.eventSheet{
+  --unit:clamp(15px,min(1.37vw,2.4vh),42px);
+  scale:none;width:min(92vw,49em);max-height:92dvh;
+  padding:1.85em 2.1em 1.38em;gap:1.28em;border-radius:1.72em;
+  font-size:var(--unit);backdrop-filter:blur(26px) saturate(1.1);
+}
+.eventSheet .dvrHead{gap:.65em}
+.eventSheet .dvrHead h2{font-size:1.65em}
+.eventSheet .dvrHead p{margin-top:.32em;font-size:.83em}
+.eventSheet .dvrHead button{flex:none;padding:.58em;font-size:1em}
+.eventSheet svg{width:1.15em;height:1.15em;flex:none}
+.eventSheet .eventBody{
+  display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:1.85em;
+  min-height:0;overflow:auto;scrollbar-width:thin;
+  padding:.12em .3em;margin:-.12em -.3em;
+}
+.eventSheet .eventListing{min-width:0}
+.eventSheet .dvrStation{font-size:.91em;font-weight:600;color:var(--ice);line-height:1.4}
+.eventSheet h1{font-size:1.52em;line-height:1.34;margin:.39em 0 .46em;overflow-wrap:anywhere}
+.eventSheet article p[lang]{font-size:.94em;margin-top:.6em;overflow-wrap:anywhere}
+.eventSheet .programAttrs{margin:0;font-size:.76em;vertical-align:middle}
+.eventSheet .programAttrs i{font-size:1em}
+.eventActions{display:grid;align-content:start;gap:.37em;min-width:0}
+.eventSheet .option{
+  gap:.82em;font-size:1em;margin:0;padding:.72em .9em;
+  border-radius:.83em;scroll-margin:.16em;
+}
+.eventSheet .option svg{width:1.24em;height:1.24em}
+.eventSheet .option small{font-size:.82em;margin:.16em 0 0;line-height:1.35;overflow-wrap:anywhere}
+.eventSheet .option small span{display:inline-block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;vertical-align:bottom}
+.eventSheet .option:hover:not(:focus),.eventSheet .pill:hover:not(:focus){background:#ffffff25}
+.eventFoot{display:flex;justify-content:space-between;align-items:center;gap:.85em;padding-top:1em;border-top:1px solid #ffffff20}
+.eventFoot p{color:#c3c4cb;font-size:.82em;line-height:1.45}
+.eventFoot .eventConflict{color:#ffbd8e}
+.eventSheet .pill{padding:.54em .77em;font-size:.81em}
+.eventFoot kbd{margin-left:.35em;padding:0 .32em;border-radius:.35em;font-size:.85em;line-height:1.45;color:inherit;opacity:.72}
+@media(max-width:720px){
+  .dvrSheet.eventSheet{width:94vw;max-height:94dvh;padding:1.35em 1.2em 1em;gap:1em;border-radius:1.4em}
+  .eventSheet .eventBody{grid-template-columns:minmax(0,1fr);gap:1em}
+  .eventSheet .eventFoot{padding-top:.8em;flex-wrap:wrap}
+}
+
+/* The guide shows the same artwork as a listing, not a new set of examples. */
+.dvrSheet.badgeSheet{width:min(92vw,45em);height:min(83dvh,32em);gap:1em;padding:1.4em 1.6em 1.25em}
+.badgeTabs,.badgeFoot{display:flex;align-items:center;justify-content:space-between;gap:.24em}
+.badgeTabs{border-bottom:1px solid #ffffff20}
+.avFacts{margin-top:1.3em;padding-top:1em;border-top:1px solid #fff2;font-size:.88em;line-height:1.65;color:#ccd2de}
+.avFacts h3{color:white;margin-bottom:.4em}
+.avFacts b{display:inline-block;min-width:6em;color:#fff}
+.badgeSheet .badgeTabs button{font-size:.86em;font-weight:560;color:#bac3d1;padding:.66em .56em;position:relative;border-radius:.48em}
+.badgeSheet .badgeTabs [aria-pressed=true]{color:white}
+.badgeTabs [aria-pressed=true]::after{content:"";position:absolute;bottom:-.05em;left:14%;right:14%;height:.18em;background:#83c1ff;border-radius:.2em}
+.badgeSheet .badgeTabs button:focus{background:none;scale:1}
+.badgeSheet .badgeTabs button:focus-visible{background:#ffffff14;color:white}
+.badgeList{overflow-y:auto;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#a0adc176 transparent;overscroll-behavior:contain}
+.badgeList>div{display:grid;grid-template-columns:8.5em 1fr;align-items:center;gap:.9em;min-height:3.05em;font-size:.96em;color:#eef0f6;padding:.5em 0}
+.badgeList>div+div{border-top:1px solid #ffffff12}
+.badgeList .programAttrs{margin:0;font-size:.93em;justify-content:center}
+.badgeFoot{border-top:1px solid #ffffff20;padding-top:1em}
+.badgeFoot>span{color:#c5ccd9;font-size:.92em}
+@media(max-width:680px){
+  .badgeSheet .badgeTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:.4em}
+  .badgeSheet .badgeTabs button{padding:.52em .15em;font-size:.82em}
+  .badgeList>div{grid-template-columns:6.9em 1fr;gap:.5em}
+  .badgeFoot{flex-wrap:wrap}
+}
+/* Search keeps the query and scope pinned while the result list scrolls. */
+#tuner:has(.searchSheet){background:#07090d85;backdrop-filter:blur(9px) saturate(.8)}
+.dvrSheet.searchSheet{
+  font-size:clamp(15px,1.18vw,30px);scale:none;
+  width:min(91vw,44em);height:min(76dvh,35em);max-height:none;
+  padding:1.28em 1.35em .9em;gap:.63em;border-radius:1.22em;
+  background:linear-gradient(154deg,#292e39f5,#181c25fa 61%);border-color:#d5e3fc27;
+  box-shadow:0 1.1em 5em #0009,inset 0 1px 0 #ffffff0c;
+}
+.searchHead{display:flex;align-items:center;justify-content:space-between;gap:1em}
+.searchHead h2{font-size:1.56em;font-weight:690;line-height:1.18;letter-spacing:-.05em}
+.searchEyebrow{display:block;margin-bottom:.38em;font-size:.77em;color:#bac5d8;font-variant-numeric:tabular-nums}
+.searchSheet svg{width:1.16em;height:1.16em}
+.searchSheet :is(.searchClose,.searchClear){
+  flex:none;display:grid;place-items:center;width:2.12em;height:2.12em;border-radius:50%;background:#ffffff0e;
+}
+.guideSearchField{
+  display:flex;align-items:center;gap:.63em;min-height:2.74em;padding:0 .67em 0 .83em;
+  border:1px solid #c4d0e92c;border-radius:.72em;background:#02061343;color:#bbc9e2;
+}
+.guideSearchField:focus-within{border-color:#8fb7ec;box-shadow:0 0 0 2px #89b8fa28}
+#programQuery{min-width:0;flex:1;align-self:stretch;outline:none;color:#fcfdff;user-select:text}
+#programQuery::placeholder{color:#b6bfce}
+.searchSheet .searchClear{width:1.62em;height:1.62em;background:#ffffff0e}
+.searchClear svg{width:.88em;height:.88em}
+.searchScopes{
+  align-self:start;display:flex;gap:.2em;padding:.2em;border-radius:.62em;
+  background:#07091168;border:1px solid #e0eaff23;
+}
+.searchSheet .searchScopes button{
+  min-width:5.6em;font-size:.8em;padding:.32em .79em;border-radius:.43em;color:#c1c9d8;
+}
+.searchSheet .searchScopes [aria-pressed=true]{
+  color:#f7f9ff;background:#8291ae4d;box-shadow:inset 0 0 0 1px #c1d1eb26;font-weight:620;
+}
+.searchSheet :is(.searchScopes button,.searchClose,.searchClear):focus-visible{
+  background:#fbfcff;color:#171b23;scale:1;outline:2px solid #91bdff;outline-offset:2px;
+}
+.searchCount{font-size:.74em;color:#aab8cc;letter-spacing:.006em;padding:.17em .25em 0}
+.searchSheet .searchResults{
+  display:flex;flex-direction:column;flex:1;min-height:0;max-height:none;
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a0adc176 transparent;
+  margin:0 -.4em 0 0;padding:0 .4em 0 0;scrollbar-gutter:stable;
+}
+.searchSheet .searchResult{
+  display:grid;grid-template-columns:2.85em minmax(0,1fr) auto auto;align-items:center;gap:.75em;
+  width:100%;min-height:3.43em;padding:.44em .62em;text-align:left;border-radius:.58em;
+  border:1px solid #f3f6ff0d;background:#ffffff08;scroll-margin:.12em;
+}
+.searchResult+.searchResult{margin-top:.28em}
+.searchSheet .searchResult:hover:not(:focus){background:#d7e4ff16}
+.searchSheet .searchResult:focus{scale:1}
+.searchLogo{
+  height:1.82em;border-radius:.36em;display:grid;place-items:center;overflow:hidden;
+  background:#384151;color:#c9d5e9;
+}
+.searchLogo .logo{display:block;width:100%;height:100%;padding:.14em .21em;object-fit:contain;background:#f7f9ff}
+.searchText strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.94em;font-weight:620}
+.searchText small{
+  display:flex;align-items:center;gap:.45em;min-width:0;margin-top:.2em;color:#b8c4d7;
+  font-size:.74em;line-height:1.25;white-space:nowrap;
+}
+.searchText small b{color:#b3d5ff;font-weight:600}
+.searchText small>span[lang=ja]:not(.programAttrs){overflow:hidden;text-overflow:ellipsis}
+.searchResult .programAttrs{display:inline-flex;flex-wrap:nowrap;flex:none;margin:0;font-size:.92em}
+@media(max-width:540px){.searchText small:has(.programAttrs)>span[lang=ja]:not(.programAttrs){display:none}}
+.searchTime{color:#bdc7d8;font-size:.76em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.searchArrow{display:grid;place-items:center;color:#9eacc2}
+.searchArrow svg{width:.82em}
+.searchResult:focus :is(.searchText b,.searchTime,.searchArrow){color:#3a5376}
+.searchEmpty{margin:auto;text-align:center;padding:.9em .4em;color:#bac5d8}
+.searchEmpty svg{width:1.64em;height:1.64em;margin-bottom:.42em;color:#9cbbe6}
+.searchEmpty h3{font-size:1.03em;color:#f1f4fb;margin-bottom:.34em}
+.searchEmpty p{font-size:.82em}
+.searchFoot{display:flex;align-items:center;gap:1.25em;padding-top:.65em;border-top:1px solid #d5e3fc1e;font-size:.72em;color:#c1cbdb}
+.searchFoot span:last-child{margin-left:auto}
+.searchFoot kbd{font-size:.93em;color:#e4eafa}
+@media(max-width:680px){
+  .dvrSheet.searchSheet{width:94vw;height:min(79dvh,34em);padding:1.05em .96em .78em}
+  .searchSheet .searchResult{grid-template-columns:2.35em minmax(0,1fr) auto;gap:.53em}
+  .searchArrow{display:none}
+}
+@media(max-width:455px){
+  .searchSheet .searchResult{grid-template-columns:2.35em minmax(0,1fr);grid-template-rows:auto auto;column-gap:.58em;row-gap:.1em}
+  .searchLogo{grid-row:1/3}
+  .searchTime{grid-column:2}
+}
+@media(max-height:520px){
+  .dvrSheet.searchSheet{height:92dvh;padding:.7em .9em;gap:.36em}
+  .searchHead h2{font-size:1.28em}
+  .guideSearchField{min-height:2.3em}
+}
+
+.planTabs{gap:5px;background:#0003;align-self:flex-start;border-radius:40px;padding:5px}
+.planTabs button{padding:12px 35px;border-radius:40px;font-size:25px}
+.planTabs [aria-pressed=true]:not(:focus){background:#ffffff28}
+.planFoot{gap:12px}
+.planFoot span{margin-right:auto}
+.dvrList{min-height:280px;max-height:520px;overflow:auto;scrollbar-width:thin;padding:10px 20px;position:relative;margin:-10px -20px}
+.dvrList .option span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.dvrSheet .noPlans{text-align:center;padding:40px 12px}
+.noPlans svg{width:62px;height:62px;color:#aeb8cc;margin-bottom:20px}
+.fileCard{gap:42px}
+.fileCard img{width:52%;border-radius:22px}
+.fileCard>div{flex:1}.fileCard h3{margin-bottom:18px}
+#savedVideo{position:relative;inset:auto;aspect-ratio:16/9;max-height:700px;border-radius:22px}
+#recordBadge,#dvrToast{position:absolute;z-index:16;background:#18181def;padding:12px 24px;border-radius:50px;font-size:clamp(15px,1.27vw,34px);box-shadow:0 10px 50px #0004;backdrop-filter:blur(24px)}
+#recordBadge{bottom:3vh;right:3vw;color:#ff7a80}
+#dvrToast{top:5vh;left:50%;transform:translateX(-50%);pointer-events:none;text-align:center;max-width:86vw}
+.slot .planned{position:absolute;right:12px;top:9px;color:#81bfff}
+.slot .planned.record{color:#ff4752}
+.slot .planned svg{width:24px;height:24px}
+.slot.narrow:has(.planned){box-shadow:inset 0 6px #ff6570}
+.slot.pick .planned:not(.record){color:#076ce1}
+.tv #library{font-size:1.29vw}
+.tv #library h3{margin-top:.68em}
+.tv #library .insignia{margin:.18em .2em .48em}
+.tv #library .bottom{padding-top:.25em}
+#library button:focus{scroll-margin:1em}
+.tv #library{scrollbar-gutter:stable}
+#tuner .dvrHead h2{white-space:nowrap}
+#recordBadge:not([hidden])~#dvrToast{top:4vh}
+#screen:has(#diagnostics:not([hidden])) #dvrToast{visibility:hidden}
+/* Keep a reminder clear of Guide search and keep REC clear of Back to playback. */
+#screen:has(#guide:not([hidden])) :is(#dvrToast,#recordBadge){
+  font-size:clamp(13px,1.85vh,32px);line-height:1.2;padding:.38vh .95em;
+  background:#253750;box-shadow:inset 0 0 0 1px #ffffff1a;white-space:nowrap
+}
+#screen:has(#guide:not([hidden])) #dvrToast{top:.6vh;width:max-content;overflow:hidden;text-overflow:ellipsis}
+#screen:has(#guide:not([hidden])) #recordBadge{bottom:.5vh}
+
+#tuner{transition:opacity .35s var(--side-ease),display .35s allow-discrete}
+#tuner .dvrSheet{transition:transform .48s var(--side-ease)}
+#tuner[hidden]{pointer-events:none;opacity:0;transition-duration:.29s;transition-timing-function:var(--exit-ease)}
+#tuner[hidden] .dvrSheet{transform:translateY(30px) scale(.965);transition:transform .29s cubic-bezier(.4,0,.6,1)}
+@starting-style{
+  #tuner:not([hidden]){opacity:0}
+  #tuner.entering .dvrSheet{transform:translateY(48px) scale(.942)}
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="studio-live" content="only">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:;script-src 'self' file: 'wasm-unsafe-eval';worker-src 'self' blob:;media-src 'self' file: blob:;connect-src 'none';img-src 'self' file: data:;form-action 'none';object-src 'none';style-src 'self' 'unsafe-inline' file:;base-uri 'none'">
+<title>Yuri TV</title><link rel="icon" href="assets/app-icon.ico">
+<link rel="stylesheet" href="desktop.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reception.css">
+<link rel="stylesheet" href="programs.css">
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="diagnostics.css"><link rel="stylesheet" href="tuner.css">
+<link rel="stylesheet" href="broadcast.css">
+<link rel="stylesheet" href="receiver.css"><link rel="stylesheet" href="live.css"><link rel="stylesheet" href="live-diagnostics.css">
+<link rel="stylesheet" href="language.css">
+<link rel="stylesheet" href="interaction.css">
+</head>
+<body>
+<div id="studioLaunch" inert aria-hidden="true"><img src="assets/studio-launch.png" alt=""></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs><filter id="edgeLens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage href="assets/glass-normal.png" width="100%" height="100%" preserveAspectRatio="none" result="normals"/>
+    <feDisplacementMap in="SourceGraphic" in2="normals" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+  </filter></defs>
+</svg>
+<main id="screen">
+  <aside id="sidebar">
+    <div id="brand"></div>
+    <label id="searchBox"><span id="searchIcon"></span><input id="search" type="search" placeholder="Search channels" aria-label="Search channels" autocomplete="off"></label>
+    <nav id="sideBands" class="sourceSwitch" aria-label="Broadcast source"></nav>
+    <nav id="filters"></nav>
+    <div id="count"></div>
+    <div id="stations"></div>
+    <div id="sideActions"></div>
+    <div id="sideFoot"></div>
+  </aside>
+  <article id="content">
+    <div id="toolbar"></div>
+    <section id="viewer">
+      <div id="stage"></div>
+      <div id="caption" hidden></div>
+      <div id="playback">
+        <section id="meta"></section>
+        <div id="controls"></div>
+      </div>
+    </section>
+  </article>
+  <div id="canvas">
+    <section id="osd" hidden>
+      <header><div id="identity"></div><div id="source"></div></header>
+      <div id="lower">
+        <div id="hero" aria-live="polite"></div>
+        <nav id="railGroups" aria-label="Channel sources and groups" hidden></nav>
+        <div id="rail"><div id="track"></div></div>
+      </div>
+    </section>
+    <section id="guide" aria-label="TV Guide" hidden>
+      <div class="gridhead"></div>
+      <div class="guideSummaryRow">
+        <div class="gridtitle" id="guideSummary" aria-live="polite"></div>
+        <div id="guideNow"></div>
+      </div>
+      <div class="schedule">
+        <div class="ruler"><small></small><div class="ticks"></div></div>
+        <div id="guideRows" role="region" aria-label="Channel schedule"></div>
+      </div>
+      <footer></footer>
+    </section>
+    <section id="bml" tabindex="-1" role="dialog" aria-modal="true" aria-label="Data Broadcast" hidden></section>
+    <aside id="diagnostics" hidden></aside>
+    <div id="notice" role="status" hidden></div>
+    <div id="intro" role="status" aria-atomic="true" hidden></div>
+    <div id="tools" hidden></div>
+  </div>
+  <aside id="volumeHUD" class="quiet" aria-label="Player volume" hidden>
+    <output for="tvVolume">35</output>
+    <div class="gainTrack"><i></i><input type="range" min="0" max="100" step="1" id="tvVolume" tabindex="-1" aria-label="Player volume"></div>
+  </aside>
+<div id="tvMenuHost"></div>
+<section id="home" hidden aria-label="Home"></section>
+<dialog id="homeTiming" aria-labelledby="timingTitle">
+  <div class="timingHead"><h2 id="timingTitle">Home Slideshow</h2><button id="timingClose" aria-label="Close"></button></div>
+  <div class="timingValue"><label for="slideDuration">Transition duration</label><output for="slideDuration" id="durationValue"></output></div>
+  <input id="slideDuration" type="range" min="200" max="1500" step="10" value="810" autofocus>
+  <div class="timingEnds"><span>Faster</span><span>Slower</span></div>
+  <footer><button id="timingReset">Reset</button><button id="timingPreview">Preview</button></footer>
+</dialog>
+<dialog id="channelSetup" aria-label="Channel Setup"></dialog>
+<dialog id="guideDrawer" aria-label="Main menu"></dialog>
+<aside id="tuner" role="dialog" aria-modal="true" aria-label="Planner" hidden></aside><button id="recordBadge" hidden></button><div id="dvrToast" role="status" hidden></div></main>
+
+<script src="language.js"></script>
+<script src="lineup.js"></script>
+<script src="discovery.js"></script>
+<script src="assets/libraries.js"></script><script src="interaction.js"></script><script src="receiver.js"></script><script src="ts-player.js"></script><script src="live.js"></script><script src="live-diagnostics.js"></script><script src="tv.js"></script>
+
+<script src="recorder.js"></script>
+<template id="bmlFiles"><script src="assets/bml-runtime.js"></script></template>
+<script src="bml-host.js"></script><script src="station.js"></script>
+<script src="weather-geo.js"></script><script src="weather-post.js"></script><script src="weather.js"></script><script src="data.js"></script><script src="tuner.js"></script>
+<script src="home-motion.js"></script><script src="home.js"></script><script src="start.js"></script></body></html>

@@ -1,0 +1,128 @@
+/* The highlight is a separate layer so type, hit areas and focus never move.
+   Selected state comes exclusively from the control's existing ARIA state. */
+:is(#guideDates>div,.planTabs,.searchScopes,.ldTabs){position:relative;isolation:isolate}
+:is(#guideDates>div,.planTabs,.searchScopes,.ldTabs)>button{position:relative;isolation:isolate}
+#guide #guideDates [data-day][aria-pressed=true],
+#tuner :is(.planTabs,.searchScopes) [aria-pressed=true],
+#liveDiagnostics .ldTabs [aria-selected=true]{
+  color:#fff;background:transparent;box-shadow:none;scale:1;
+}
+:is(#guideDates>div,.planTabs,.searchScopes,.ldTabs)>:is([aria-pressed=true],[aria-selected=true])::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(170deg,#e1f1ff3b,#bccfe623 60%),#96bcf025;
+  box-shadow:inset 0 0 0 1px #dbecff46,inset 0 1px 1px #fff4,inset 0 -1px 4px #addaff20,0 2px 6px #03091b30;
+}
+#tuner :is(.planTabs,.searchScopes) button:focus-visible{
+  outline:2px solid #9bd2ff;outline-offset:-2px;
+}
+#guideDates>div button[aria-pressed=true],#liveDiagnostics .ldTabs [aria-selected=true]{font-weight:680}
+@media(forced-colors:active){
+  :is(#guideDates>div,.planTabs,.searchScopes,.ldTabs)>:is([aria-pressed=true],[aria-selected=true])::before{
+    border:2px solid Highlight
+  }
+}
+
+/* Fade the legibility wash, never pan the satellite plate or the player. */
+#billboard::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,#0505079a,#050507 82%);
+}
+#home.explore #billboard::after{opacity:1}
+/* The fold comes up underneath the toolbar. In TV or sidebar-less layouts
+   share the receiver's vacated corner, not the focused programme's title. */
+#home.explore #homeWeather .weatherSummaryText>*{
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+#home.explore #homeWeather .weatherSummaryReceipt{display:none}
+@media(min-width:700px) and (min-height:621px){
+  #home.explore #feature #homeWeather{
+    top:calc(var(--top-rail) + 1.355 * var(--tab-size));translate:0 -50%;
+    max-width:max(9em,calc(50% - var(--margin) - 8 * var(--tab-size)));
+  }
+  .tv #home.explore #feature #homeWeather,.desktop #home.libraryClosed.explore #feature #homeWeather{
+    left:auto;right:var(--margin)
+  }
+}
+@media(min-width:700px) and (max-width:820px) and (min-height:621px){
+  .desktop #home.explore #feature #homeWeather{left:auto;right:var(--margin)}
+}
+@media(max-width:699px) and (min-height:621px){
+  #home.explore #copy{top:max(15vh,calc(var(--top-rail) + 3.2 * var(--tab-size) + 53px))}
+  #home.explore #shelfWindow{--shelf-top:max(34vh,226px)}
+}
+@media(max-width:699px) and (min-height:780px){
+  #home.explore #story h1[lang=ja]{
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;
+    text-wrap:balance;font-size:clamp(19px,3.5cqw,24px)
+  }
+}
+@media(max-height:620px){
+  #home.explore #feature #homeWeather{top:5%;translate:0 0;max-width:50%}
+  #home.explore #copy{top:max(68px,12.4vh)}
+  #home.explore #shelfWindow{--shelf-top:max(36vh,178px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  #billboard::after{transition:opacity var(--shelf-time) var(--travel)}
+  #home.explore #homeWeather{animation:forecast-in .46s var(--travel)}
+  @keyframes forecast-in{from{opacity:.15;transform:translateY(6px)}}
+  #home.explore #foldPreview>img:not(.logo){animation:still-arrives .44s var(--travel)}
+  @keyframes still-arrives{from{opacity:.28;scale:1.035}}
+
+  /* Pointer-only, flat tint. A remote already lifts and outlines the card.
+     A second animated gradient/blur here stalls first focus on some GPUs. */
+  #home :is(.reel,.homeCard,.channelCard) .frame::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+    border-radius:inherit;transition:opacity .28s ease-out;
+    background:#ffffff0a;border:1px solid #ffffff34;border-top-color:#ffffff53;
+  }
+  #home :is(.reel,.homeCard,.channelCard):hover .frame::after{opacity:1}
+  .tv :is(#library,#guideDrawer) button{transition:scale .31s var(--travel)}
+  #home .stationFace .stationMark{transition:scale .37s var(--travel)}
+  #home button:is(:hover,:focus-visible) .stationMark{scale:1.035}
+  #home .stationFace .preset{transition:color .19s,translate .35s var(--side-ease)}
+  #home button:focus .stationFace .preset{translate:-.15em 0}
+  #home :is(.reel,.homeCard,.channelCard):active .frame{scale:.975}
+
+  :is(#libraryItems,#homeStations,#library .bottom,#guideDrawer .drawerList,#guideDrawer .bottom,#filters,#stations,#sideFoot){
+    position:relative
+  }
+  .hoverTrack{isolation:isolate}
+  .hoverTrack::before{
+    content:"";position:absolute;pointer-events:none;z-index:-1;top:0;left:var(--hover-x);
+    width:var(--hover-w);height:var(--hover-h);border-radius:var(--hover-r);
+    transform:translate3d(0,var(--hover-y),0);
+    background:linear-gradient(115deg,#eaf4ff24,#eaf4ff14);
+    box-shadow:inset 0 0 0 1px #ffffff0c;
+    opacity:0;transition:opacity .19s ease-out
+  }
+  .hoverTrack.hoverHost::before{opacity:1}
+  @starting-style{.hoverTrack.hoverHost::before{opacity:0}}
+  :is(#libraryItems,#library .bottom,#guideDrawer .drawerList,#guideDrawer .bottom,#stations,#filters,#sideFoot)
+    button:where(:hover):not(:focus):not([aria-current=page],.current,[aria-pressed=true],
+                                 [data-go=search],[data-go=back],[data-go=channelSetup],[data-go=area],[data-language],[data-pref]){
+    background-color:transparent
+  }
+  :is(#library,#guideDrawer,#actions,#tools,#toolbar,#controls,.dvrSheet) button>svg{
+    transition:translate .29s var(--side-ease),scale .3s var(--side-ease)
+  }
+  :is(#library,#guideDrawer,#actions,#tools,#toolbar,#controls,.dvrSheet) button:enabled:is(:hover,:focus-visible)>svg:first-child{
+    scale:1.08
+  }
+  :is(#library,#guideDrawer,#actions,#tools,#toolbar,#controls,.dvrSheet) button:active>svg:first-child{
+    scale:.91;transition-duration:.09s
+  }
+  #guideDrawer :is([data-go=area],[data-go=channelSetup]):is(:hover,:focus-visible)>svg:last-child,
+  .searchResult:is(:hover,:focus-visible) .searchArrow{translate:.18em 0}
+  .searchArrow{transition:translate .25s var(--side-ease)}
+  #guideDrawer [role=switch] i:before{transition:translate .29s var(--side-ease),scale .22s var(--side-ease)}
+  #guideDrawer [role=switch]:active i:before{scale:1.13 .94;transition-duration:.1s}
+
+  /* Native disclosure semantics stay intact even on older WebView2. */
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+    #liveDiagnostics details::details-content{
+      interpolate-size:allow-keywords;overflow:clip;block-size:0;opacity:0;
+      transition:block-size .33s var(--side-ease),opacity .24s,content-visibility .33s allow-discrete
+    }
+    #liveDiagnostics details[open]::details-content{block-size:auto;opacity:1}
+  }
+}

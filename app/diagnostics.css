@@ -1,0 +1,79 @@
+/* Match the window, not the 16:9 video safe area. Keep this stacking
+   context above Home until the last frame of the return transition. */
+#screen #canvas:has(#diagnostics:not([hidden])){overflow:visible;z-index:8}
+#canvas #diagnostics{
+  inset:calc(540px - 50vh / var(--scale)) calc(960px - 50vw / var(--scale));
+  display:flex;justify-content:flex-end;overflow:clip;z-index:3;
+  background-color:#02030a66;transition:background-color .46s var(--side-ease);
+}
+#diagnostics .drawer{zoom:var(--drawer-zoom);transition:transform .46s var(--side-ease)}
+#canvas #diagnostics[inert]{background-color:transparent;pointer-events:none;transition:.36s background-color var(--exit-ease)}
+#diagnostics[inert] .drawer{transform:translateX(103%);transition:.36s transform var(--exit-ease)}
+@starting-style{
+  #canvas #diagnostics:not([hidden]){background-color:transparent}
+  #diagnostics:not([hidden]) .drawer{transform:translateX(103%)}
+}
+.drawer{height:100%;width:900px;background:linear-gradient(145deg,#27282cec,#111216f7);backdrop-filter:blur(52px) saturate(1.45);box-shadow:-20px 0 80px #0004;border-left:1px solid #ffffff20;padding:48px 45px 40px;display:flex;flex-direction:column;letter-spacing:-.02em;font-size:24px;font-variant-numeric:tabular-nums}
+.probeHead,.probeTabs,.probeHead button,.overview,.sectionKey,.constellation,.barline,.probeTest button{display:flex;align-items:center}
+.probeHead{gap:22px;margin:0 2px 28px}
+.probeHead h2{font-size:47px;letter-spacing:-.05em;font-weight:690;margin:0 auto 0 0}
+.probeHead span,.drawer .origin,.drawer .explain{color:#c4c5ce;font-weight:480;font-size:22px}
+.probeHead button{border-radius:50%;width:48px;height:48px;justify-content:center;background:#ffffff17}
+.probeHead button:hover,.drawer footer button:hover{background:#ffffff38}
+.probeNormal{display:flex;flex-direction:column;flex:1;min-height:0}
+.probeTabs{gap:2px;padding:5px;background:#ffffff13;border-radius:30px}
+.probeTabs button{flex:1;letter-spacing:-.03em;font-size:23px;font-weight:570;border-radius:26px;padding:12px 0;color:#e2e3e8;transition:background .18s}
+.probeTabs button:hover,.sectionKey:hover,.probeTest button:hover{background:#ffffff16}
+.probeTabs [aria-pressed=true]{background:#ffffff36;color:#fff}
+.drawer .hot,.probeTest .chosen{background:white;color:#151519}
+.probeContent{position:relative;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;flex:1;min-height:0;margin:15px -17px 0 0;padding:0 10px 14px 0}
+.drawer .origin{margin:11px 4px 17px;letter-spacing:-.01em}
+.overview{gap:0;margin:0 0 24px}
+.overview>div{border-left:1px solid #ffffff25;margin:3px 0;padding:0 25px;flex:1}
+.overview>div:first-child{border:0;flex:1.28;padding-left:4px}
+.overview small,.overview strong{display:block;white-space:nowrap}
+.overview small{color:#bebfc9;font-size:21px;font-weight:500;margin-bottom:3px}
+.overview strong{font-size:30px;font-weight:635;letter-spacing:-.035em}
+.breakdown{margin-bottom:10px;border-radius:21px;background:#ffffff0d}
+.sectionKey{width:100%;text-align:left;gap:13px;padding:19px 22px;border-radius:20px;transition:background .16s}
+.sectionKey svg{width:23px;height:23px;stroke-width:2.65;transition:transform .2s var(--ease);color:#b9bbca}
+.sectionKey[aria-expanded=true] svg{transform:rotate(90deg)}
+.sectionKey strong{font-size:26px;font-weight:605;letter-spacing:-.03em}
+.sectionKey span{margin-left:auto;color:#bfc0cc;font-size:22px}
+.drawer .hot :is(span,svg){color:#33353c}
+.values{padding:0 22px 14px}
+.values .breakdown{background:#0002;margin:10px 0 0}
+.values .breakdown .sectionKey{padding:16px 18px}
+.values .breakdown .sectionKey strong{font-size:23px}
+.drawer .row{gap:12px;padding:10px 1px;border-top:1px solid #ffffff12;font-size:23px}
+.drawer .row>span{color:#c4c5cb;flex:none}
+.drawer .row b{font-weight:550;text-align:right;overflow-wrap:anywhere}
+.drawer .explain{margin:10px 0;color:#c6c7d0;line-height:1.4}
+.constellation{gap:27px;margin:0 0 14px}
+.constellation .iq{width:263px;height:263px;background:#0a101a9e;border-radius:18px;flex:none}
+.constellation>div{flex:1}
+.constellation .row:first-child{border:0}
+.constellation .row:nth-child(-n+2) b{color:#80e5fa}
+.drawer table{border-collapse:collapse;width:100%;font-size:20px;text-align:right}
+.drawer :is(th,td){padding:11px 1px;border-top:1px solid #ffffff14}
+.drawer :is(th,td):nth-child(-n+2){text-align:left}
+.drawer th{color:#babcc6;font-weight:530;position:sticky;top:0;background:#28292f}
+.drawer td:nth-child(1){color:#a3d8ff}
+.barline{gap:18px;font-size:22px;margin:13px 0}
+.barline span{width:175px;color:#cccdd4}
+.barline div{background:#ffffff17;flex:1;border-radius:9px;overflow:hidden}
+.barline i{display:block;height:10px;background:#86ceff;border-radius:9px}
+.barline b{font-weight:560;min-width:100px;text-align:right}
+.drawer footer{border-top:1px solid #ffffff20;padding:18px 0 0;color:#c7c8cf;font-size:21px;gap:6px;flex:none;justify-content:space-between;margin-top:5px}
+.drawer footer button{background:#ffffff12;border-radius:35px;color:white;padding:11px 20px}
+.probeTest{flex:1}
+.probeTest h3{font-size:32px;margin:26px 0 12px}
+.probeTest p{max-width:670px}
+.probeTest button{width:100%;padding:20px 26px;justify-content:space-between;border-radius:18px;margin-top:8px}
+.probeTest button[data-cmd]{width:45%;display:inline-block;background:#ffffff20;text-align:center;margin:34px 20px 0 0}
+.probeTest button[data-cmd=apply]{background:#1675e6}
+.tv #library .insignia{margin-bottom:.5em}
+.tv #library .bottom{padding-top:.35em}
+.tv #library button{min-height:2.26em}
+.tv #library [data-go=search]{margin-bottom:.6em}
+.drawer .probeContent .values table th{white-space:nowrap}

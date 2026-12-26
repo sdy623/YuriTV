@@ -1,0 +1,149 @@
+/* Device status belongs to the Home toolbar, not the broadcast source lens. */
+#feature [data-go=device]{
+  position:absolute;top:calc(var(--top-rail) + 1.355 * var(--tab-size));right:var(--margin);translate:0 -50%;
+  display:flex;align-items:center;gap:.58em;font-size:calc(var(--tab-size)*.93);font-weight:590;
+  height:2.68em;padding:0 1.1em;border-radius:2em;color:#f7f9fc;background:#181b2299;
+  box-shadow:inset 0 0 0 1px #ffffff24;backdrop-filter:blur(23px) saturate(160%);transition:background .25s,opacity .3s
+}
+#feature [data-go=device]:hover{background:#41444ac2}
+#feature [data-go=device] i{background:#ffbf55;width:.58em;aspect-ratio:1;border-radius:50%}
+#feature [data-status=Connected] i{background:#54e28a;box-shadow:0 0 .8em #32ea7050}
+#feature [data-status=Offline] i{background:#bcbec4}
+#home.explore #feature [data-go=device]{opacity:0;pointer-events:none}
+#home #actions [data-go=live]{padding:0 1.08em;gap:.44em;font-weight:610}
+#home #actions [data-go=live] svg{stroke-width:2}
+#channelTitle small{font-size:.46em;font-weight:570;color:#c3c9d3;letter-spacing:-.03em;margin-left:.48em;vertical-align:.17em}
+@container(max-width:790px){#channelTitle small{display:none}}
+#channelGrid.liveGrid .frame{aspect-ratio:2.14;display:grid;place-items:center;
+  background:linear-gradient(135deg,#fff,#dce1ea);color:#142237}
+#channelGrid.liveGrid .frame img{width:auto;height:35%;object-fit:contain;mix-blend-mode:multiply}
+#channelGrid.liveGrid .frame b{text-align:center;max-width:94%;font-size:1.3em;overflow-wrap:anywhere}
+#screen.connectingLive #stage{filter:brightness(.38)}
+#screen.connectingLive :is(#playback,#toolbar,#tools){visibility:hidden}
+.receiverMode #caption:empty{display:none}
+.receiverMode #caption{max-width:90%;white-space:pre-line;overflow-wrap:anywhere;pointer-events:none}
+.receiverMode .desktop #canvas #intro{top:12%;left:6%;bottom:auto}
+.receiverMode #tools [aria-pressed=true],.receiverMode #controls [aria-pressed=true]{color:#8ed0ff}
+.liveDock strong{display:flex;align-items:center;gap:.5em;font-size:.94em;margin-right:auto;padding:0 .55em}
+.liveDock strong:before{content:"";background:#ff534d;width:.54em;aspect-ratio:1;border-radius:50%}
+.liveDock .primary svg{width:.91em}
+#controls .liveDock [data-key=b] svg{fill:none}
+.receiverMode #home:not(.hasListings) :is(#pages,#slideTools,[data-go=prev],[data-go=next]){display:none}
+.receiverMode #home #actions [data-go=live]{padding:0 1.14em;width:auto}
+.receiverMode .desktop #home #actions [data-go=live],
+.receiverMode .tv #home #actions [data-go=live]:focus{background:#f9f9fb;color:#101115}
+.receiverMode #actions [data-go=live].tune svg{fill:currentColor;width:1em}
+.receiverMode #guide #guideNow[hidden]{display:none}
+/* When nothing is playing, use the empty preview column. Keep the date
+   controls in place as a current programme gives way to a future one. */
+@media(min-width:851px) and (min-height:620px){
+  .receiverMode #guide:has(#guideNow[hidden]){--summary:8.8em}
+  .receiverMode .guideSummaryRow:has(#guideNow[hidden]){grid-template-columns:minmax(0,1fr)}
+  .receiverMode #guideSummary:has(+ #guideNow[hidden]){
+    display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:1em;align-items:center
+  }
+  .receiverMode #guideSummary:has(+ #guideNow[hidden])>:not(.guideProgress){grid-column:1/-1;min-width:0}
+  .receiverMode #guideSummary:has(+ #guideNow[hidden])>.guideProgress+.guideNext{grid-column:2}
+}
+.receiverMode #home #library h3[hidden]{display:none}
+@container(max-width:730px){
+  #feature [data-go=device]{padding:0 .86em}
+  #feature [data-go=device] span{display:none}
+  .receiverMode #home #actions [data-go=guide] span{display:none}
+  .receiverMode #home #actions [data-go=guide]{padding:0}
+}
+@container(max-width:640px){
+  #feature [data-go=device]{display:none}
+}
+@container(max-width:490px){
+  .receiverMode #home #actions [data-go=live] span{display:inline}
+}
+
+
+
+/* Receiver cards have no program poster. Size the mark for the transmitted
+   logo resolution and leave the name and service number visible at rest. */
+.receiverMode #home #shelf :is(.reel,.homeCard):has(>.stationFace){
+  min-width:min(100%,calc(14 * var(--type)))
+}
+.receiverMode #home #shelf .stationFace{
+  display:flex;gap:.68em;align-items:center;aspect-ratio:auto;padding:0 .85em;
+  font-size:var(--type);height:clamp(4.5em,12.6vh,6.6em);border-radius:1.03em;
+  /* A week of stations slides over the same dimmed plate. Don't sample
+     the whole backdrop once per station while scrolling. */
+  color:#fafafc;background:linear-gradient(125deg,#383942ee,#22232af5);
+  box-shadow:inset 0 0 0 1px #ffffff19
+}
+.receiverMode .stationText{min-width:0;flex:1}
+.receiverMode #home #shelf .stationText strong{font-size:1.03em;line-height:1.5}
+.receiverMode .stationText small{color:#c4c6ce}
+.receiverMode .stationFace .stationMark{
+  display:grid;place-items:center;flex:none;width:3.1em;aspect-ratio:1.48;
+  border-radius:.52em;background:#fff;overflow:hidden;color:#15161a
+}
+.receiverMode #home #shelf .stationMark .logo{width:90%;height:90%;object-fit:contain}
+.receiverMode .stationFace .preset{color:#ffffff98;font-size:1.25em;letter-spacing:-.035em}
+.receiverMode #home #shelf :is(.reel,.homeCard):focus .stationFace{
+  background:#fcfcfe;color:#17171a;box-shadow:none
+}
+.receiverMode #shelf button:focus :is(.stationText small,.preset){color:#53555e}
+@container(max-width:900px){
+  .receiverMode .stationFace .preset{font-size:1em}
+  .receiverMode #home #shelf .stationFace{padding:0 .8em;gap:.65em}
+  .receiverMode .stationFace .stationMark{width:3.1em}
+  .receiverMode #home #shelf .stationText strong{font-size:1em}
+}
+@container(max-width:680px){
+  .receiverMode #shelf{--items:2.18}
+}
+@container(max-width:465px){
+  .receiverMode #shelf{--items:1.65}
+}
+@media(max-height:580px){
+  .receiverMode #home[data-phase=showcase] #shelfWindow{--shelf-top:72%}
+}
+
+.receiverMode #bml .dHead button{margin-left:auto}
+.receiverMode #canvas #bml.savedWeather{justify-content:center;background:linear-gradient(#0d162240,#05091377)}
+.receiverMode #bml.savedWeather .dataPanel{height:min(89vh,42em)}
+.receiverMode #home[data-phase=showcase] #personalRows{visibility:hidden}
+
+#studioLaunch{display:none}
+.studioStarting #studioLaunch{
+  display:grid;position:fixed;inset:0;place-items:center;
+  pointer-events:none;background:#06070b;z-index:2147483647;
+  /* An opaque cover lets Chromium cull the entire scene until it fades. */
+  will-change:opacity;opacity:.999
+}
+.studioStarting #home:not([hidden]){opacity:1;transition:none}
+.studioStarting #studioLaunch img{will-change:opacity}
+@media(prefers-reduced-motion:no-preference){
+  .studioStarting #copy,.studioStarting #shelf [data-group="all"]{will-change:opacity,translate}
+}
+#studioLaunch img{width:min(76vw,106vh);height:auto}
+.loadingHeading,.loadingReels,#home.loadingChannels #channelsRow button{display:none}
+#home.loadingChannels .loadingHeading{display:block}
+#home:is(.loadingChannels,.arrivingChannels) .loadingReels{display:flex;gap:var(--gap);font-size:var(--type)}
+#home.arrivingChannels [data-group="all"]{display:grid;grid-template-columns:minmax(0,1fr)}
+#home.arrivingChannels :is(#reels,.loadingReels){grid-area:2/1;min-width:0}
+#home.arrivingChannels .loadingReels{pointer-events:none}
+#home.arrivingChannels :is(#reels,#homeStations){opacity:.002;z-index:1}
+.loadingReels i{
+  flex:none;width:calc((100% + var(--gap)) / var(--items) - var(--gap));
+  min-width:min(100%,14em);height:clamp(4.5em,12.6vh,6.6em);border-radius:1.03em;
+  background:linear-gradient(125deg,#393b45ad,#242530ac);box-shadow:inset 0 0 0 1px #ffffff0d;
+  display:flex;align-items:center;gap:.68em;padding:0 .85em
+}
+.loadingReels i:before{content:"";width:3.1em;aspect-ratio:1.48;border-radius:.52em;background:#ffffff18}
+.loadingReels i:after,.loadingChannels #homeStations:empty:before{
+  content:"";display:block;height:.55em;width:36%;border-radius:1em;background:#ffffff25;
+  translate:0 -.58em;box-shadow:0 1.19em 0 -.08em #ffffff12
+}
+.loadingReels i:nth-child(even):after{width:47%}
+.loadingChannels #homeStations:empty:before{margin:1.1em 0 1em 1em;width:55%}
+@media(prefers-reduced-motion:no-preference){
+  #home.loadingChannels :is(.loadingReels,#homeStations:empty),#feature [data-status=Connecting] i{
+    animation:awaitChannels 1.18s ease-in-out infinite alternate
+  }
+}
+@keyframes awaitChannels{from{opacity:.56}to{opacity:1}}

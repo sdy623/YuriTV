@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.ico binary
+*.ttf binary
+*.woff2 binary
+*.wasm binary
+*.tsv -text
+*.js linguist-language=JavaScript
+app/assets/*.js linguist-vendored
+app/weather-geo.js linguist-generated
+app/weather-post.js linguist-generated
+native/mediadecoder/** linguist-vendored
+docs/index.html linguist-generated

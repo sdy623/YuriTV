@@ -1,0 +1,17 @@
+/dist/
+/windows/obj/
+/windows/bin/
+/native/target/
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+/proof/
+/tests/proof/
+*.lnk
+*.key
+*.pem
+*.pfx
+*.ts
+.env*
+.receiver/

@@ -1,0 +1,14 @@
+[package]
+name = "yuri-ts"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+mediadecoder = { path = "mediadecoder", features = ["h264-decoder", "hevc-decoder"] }
+
+[profile.release]
+strip = true

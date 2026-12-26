@@ -1,0 +1,15 @@
+{
+  "schema": "libreyuridtv-terrestrial-service-index-supplement/v1",
+  "source_project": "nhkrd/antwapp4hc",
+  "source_revision": "08a80f8b1a987d0895192d238d2254d234103228",
+  "source_url": "https://github.com/nhkrd/antwapp4hc/blob/08a80f8b1a987d0895192d238d2254d234103228/app/src/main/assets/json/channels.json",
+  "source_sha256": "1a34bd2e3be6c7fb9e9b95e2659889d5a42d2de389ec47d8e80f383753ef72ec",
+  "source_license": "MIT",
+  "source_copyright": "Copyright (c) 2020 - NHK",
+  "license_file": "THIRD_PARTY_ANTWAPP4HC_MIT.txt",
+  "row_count": 93,
+  "output_sha256": "a4ddb3b21152aa50e9ddea92eb15ca4f1944706c93125f11d5018d395b3a7d3a",
+  "usage": "Disabled by default. Read only when AllowNhk is true; resolve observed ONID/TSID/SID, never RF candidates. Local/broadcast names take precedence.",
+  "remote_key_hint_policy": "LCN-derived reference, not a measured NIT remote_control_key_id.",
+  "derivative_notice": "Selected NHK-labelled TD rows, deduplicated exact identity triples (first source entry retained). No RF, logo, EPG or access-control material."
+}

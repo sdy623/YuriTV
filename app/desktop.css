@@ -1,0 +1,216 @@
+/* Home and Now Playing use the same floating library on desktop. */
+:root{
+  --side:clamp(224px,18.7vw,326px);--edge:clamp(10px,.95vw,22px);
+  --side-type:clamp(14px,1.1vw,21px);--side-ease:cubic-bezier(.22,.72,.22,1);--exit-ease:cubic-bezier(.36,0,.52,1);
+  --travel:cubic-bezier(.26,.16,.24,1);--shelf-time:.52s;
+  --panel-bg:linear-gradient(150deg,#2a2b30d9,#17181dea);
+  --panel-shadow:inset 0 0 0 1px #ffffff1c,0 12px 42px #0004;
+}
+@media(min-width:2000px) and (min-height:1100px){
+  :root{--side:16.3vw;--side-type:min(1.09vw,1.95vh)}
+}
+#screen{
+  --pad:clamp(14px,2.4vw,42px);
+  --gutter:max(0px,50vh - 28.125vw);
+}
+.desktop #screen{
+  background:radial-gradient(ellipse at 54% 32%,#292b32,#0e0f13 63%,#060608);
+}
+/* One desktop rail: panel bounds, type, symbol column and bottom actions.
+   Only the middle lists can scroll when vertical space is limited. */
+.desktop :is(#sidebar,#library){
+  --rail-text:min(var(--side-type),max(14px,1.78vh));
+  --row-size:clamp(2.32em,4.25vh,2.5em);
+  font-size:var(--rail-text);overflow:hidden;
+}
+#sidebar{
+  position:absolute;inset:0 auto 0 0;z-index:3;
+  min-width:0;width:var(--side);margin:var(--edge) 0 var(--edge) var(--edge);
+  display:flex;flex-direction:column;font-size:var(--side-type);padding:.7em;
+  overflow:hidden;background:var(--panel-bg);box-shadow:var(--panel-shadow);
+  border-radius:1.52em;backdrop-filter:blur(38px) saturate(145%);
+  transition:transform .5s var(--travel),opacity .34s,visibility 0s;
+}
+.collapsed #sidebar{transition-delay:0s,0s,.5s;transform:translateX(-115%);opacity:0;visibility:hidden;pointer-events:none}
+#brand,.desktop #library .insignia{margin:.45em .2em .85em;font-size:1.69em;flex:none;position:relative}
+#brand .panelToggle,#library .insignia [data-go=panel]{
+  position:absolute;inset:-.53em -.25em;display:flex;align-items:center;justify-content:flex-end;
+  background:none;padding:0 .47em 0 0;border-radius:.58em;width:auto;height:auto;
+  min-height:0;font-size:.82em;color:#d4d6de
+}
+#brand .panelToggle svg,#library .insignia [data-go=panel] svg{width:.99em;height:.99em;stroke-width:1.85}
+#brand .panelToggle:hover,#library .insignia [data-go=panel]:hover{color:white;background:#ffffff0a}
+#searchBox{height:2.3em;background:#ffffff13;border-radius:.74em;color:#bcbcc1;flex:none}
+#searchIcon{display:flex;font-size:1em}
+#search{outline:0;width:100%;min-width:0;font-size:1em;color:white}
+#search::placeholder{color:#c0bfc8}
+#searchBox:focus-within{box-shadow:0 0 0 3px #469eff9e}
+#filters{margin:1.05em 0 1.4em}
+#filters button{height:var(--row-size);width:100%;border-radius:.74em;font-size:1em;font-weight:510;margin-bottom:.14em}
+#filters button svg{color:inherit}
+#filters button:hover,.channel:hover{background:#ffffff12}
+#filters [aria-pressed=true]{background:#fff2}
+#count{font-weight:640;font-size:.88em;color:#aaaab1;padding:0 .89em .66em;letter-spacing:0}
+#count span{font-weight:510}
+#stations{min-height:0;flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff21 transparent}
+.channel{padding-block:.59em;border-radius:.78em;width:100%;text-align:left;margin-bottom:.14em}
+.channel .logo,.channel>b{width:2.1em;height:1.48em;flex:none;background:#fff;border-radius:.32em;object-fit:contain;color:#161618;text-align:center;line-height:1.48em}
+.channel>span{min-width:0;display:block}
+.channel strong,.channel small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.channel strong{font-size:1em;font-weight:570}
+.channel small{font-size:max(12px,.84em);font-weight:480;color:#bcbcc5;margin-top:.15em}
+.channel.current{background:#087efa;box-shadow:inset 0 1px #ffffff16}
+.current small{color:#e3eeff}
+.channel .wave,.channel svg{margin-left:auto;display:flex;gap:2px;transform:scale(.8)}
+.channel .wave i{width:3px}
+#stations p{padding:16px 12px;color:#bcbbc4;font-size:14px}
+#sideFoot,.desktop #library .bottom{flex:none;display:flex;flex-direction:column;padding-top:1em;gap:.14em}
+#sideFoot button{display:flex;align-items:center;width:100%;height:var(--row-size);font-weight:505;border-radius:.74em}
+#sideFoot button:hover{background:#ffffff17}
+#sideActions{padding-top:.62em}
+#sideActions button{width:100%;border-radius:.74em;height:var(--row-size);font-size:.95em;padding:0 .8em;font-weight:520;gap:.72em}
+#sideActions button:hover{background:#ffffff15}
+#sideActions kbd{font-size:.9em;min-width:1.64em;line-height:1.5;padding:0 .25em;border-radius:.4em}
+#sidebar button:focus-visible{outline-offset:-2px;outline-width:2px}
+@media(max-height:650px){
+  #sidebar #filters{margin:.4em 0}
+  #sidebar :is(#filters,#sideActions) button{height:2em}
+  #sidebar .channel small+small{display:none}
+}
+@media(max-height:500px){
+  #sidebar{overflow-y:auto}
+  #sidebar #stations{flex:none;min-height:6em;max-height:36vh}
+}
+/* The picture owns the window. There is never a reserved sidebar column
+   or a minimum height for the guide. The dock can use the letterbox. */
+.desktop #content,.desktop #viewer{position:absolute;inset:0}
+.desktop #stage{width:min(100vw,100vh * 16 / 9);height:min(100vh,56.25vw);margin:auto;background:black}
+.desktop #caption{bottom:calc(var(--gutter) + min(7vh,4vw))}
+#toolbar,#playback{
+  position:absolute;z-index:1;left:0;right:0;
+  padding-inline:var(--pad);pointer-events:none;
+  opacity:var(--chrome,0);transform:var(--position,translateY(var(--offset)));
+  transition:opacity .32s ease,transform .44s var(--side-ease),display .44s allow-discrete;
+}
+#toolbar{
+  top:0;gap:.65em;font-size:clamp(15px,1.19vw,22px);
+  padding-block:max(var(--pad),var(--gutter) * .5 - 1.5em) 3em;
+  --offset:-1em;background:linear-gradient(#0006,transparent);
+}
+#toolbar>div,#upNext{
+  border-radius:3em;padding:.32em;gap:.24em;
+  background:linear-gradient(160deg,#38383ebd,#18181dc4);
+  backdrop-filter:blur(32px) saturate(145%);
+  box-shadow:inset 0 0 0 1px #fff2,inset 0 1px #ffffff14,0 7px 27px #0002;
+}
+#toolbar>div:first-of-type{min-width:0}
+#toolbar>div:last-child{flex:none}
+.deskStation{min-width:0;display:flex;align-items:center;gap:.6em;border-left:1px solid #fff3;margin:0 .65em 0 .25em;padding-left:.95em;white-space:nowrap}
+.deskStation b{font-size:1.54em;line-height:1;letter-spacing:-.05em}
+.deskStation .logo{width:2.5em;height:1.56em;object-fit:contain;background:white;border-radius:.32em;padding:.075em;flex:none}
+.deskStation span{overflow:hidden;text-overflow:ellipsis;font-weight:640;letter-spacing:-.02em}
+.deskStation small{color:#d2d2d8;font-size:.87em;font-weight:535}
+.guideLink{padding:0 .78em;gap:.48em;font-size:.94em;height:2.35em;font-weight:590;border-radius:2em}
+.guideLink:hover,#upNext:hover{background-color:#ffffff38}
+.starred svg{fill:#ffd560;color:#ffd560}
+#playback{
+  bottom:0;padding-block:clamp(54px,10vh,112px) max(var(--pad),var(--gutter) * .5 - 70px);
+  --offset:1.5em;background:linear-gradient(transparent,#000a 40%,#000c);
+}
+.desktop #content:has(.show,:focus-visible,#upNextList:not([hidden]),#toolbar>div:hover,.dock:hover,#meta:hover){
+  --chrome:1;--position:none;--hit:auto;
+}
+#toolbar>div,.dock,#meta{pointer-events:var(--hit,none)}
+@starting-style{
+  #toolbar,#playback{opacity:0;transform:translateY(var(--offset))}
+}
+.tv :is(#toolbar,#playback){
+  transition:opacity .27s ease,transform .33s var(--exit-ease),display .33s allow-discrete;
+}
+.desktop #screen:not(.collapsed) #content :is(#playback,#toolbar),
+.desktop #screen:has(#canvas.modal) :is(#playback,#toolbar,#sidebar){
+  opacity:0;visibility:hidden;transition-duration:.2s;
+}
+.dock,#meta{width:min(100%,clamp(760px,60vw,1152px));margin-inline:auto}
+.dock{gap:.3em;padding:.5em .95em;font-size:clamp(16px,1.1vw,22px)}
+.dock .primary{font-size:1.25em}
+.dock .primary svg,.dock>button:nth-child(-n+3) svg{fill:currentColor}
+.dock time{font-size:13px;font-weight:570;font-variant-numeric:tabular-nums;margin:0 7px}
+.dock .active{color:var(--ice)}
+#seek{appearance:none;min-width:40px;flex:1;height:5px;border-radius:30px;background:linear-gradient(to right,#fff var(--p),#ffffff4a var(--p));cursor:pointer}
+#seek::-webkit-slider-thumb{appearance:none;background:white;width:11px;height:11px;border-radius:50%}
+.dock .soundGroup{gap:.22em;margin:0 .15em}
+.dock .speaker{width:2em;height:2em}
+.dock output{font-size:.86em;width:2.2em}
+.dock .quiet output{color:#e0e1e7}
+#volume{
+  width:clamp(58px,6.5vw,104px);height:2em;margin:0 .15em;appearance:none;
+  cursor:pointer;touch-action:none;background:none;border-radius:6px;
+}
+#volume::-webkit-slider-runnable-track{
+  height:5px;border-radius:10px;background:linear-gradient(to right,white var(--gain),#ffffff52 var(--gain))
+}
+#volume::-webkit-slider-thumb{
+  appearance:none;width:13px;height:13px;margin-top:-4px;border-radius:100%;
+  background:white;box-shadow:0 1px 5px #0005;transition:scale .16s var(--ease)
+}
+#volume:is(:hover,:focus-visible)::-webkit-slider-thumb{scale:1.18}
+.quiet #volume{opacity:.62}
+#volume:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+@media(max-width:500px){.dock .soundGroup{margin:0;gap:0}#volume{width:48px}.dock{gap:1px}}
+@media(max-width:370px){.dock .soundGroup{font-size:12px}.dock .icon{width:1.9em}#volume{width:36px}}
+#meta{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:1.15em;font-size:clamp(14px,1.12vw,21px);padding-inline:.65em}
+#meta .about{min-width:0;text-shadow:0 2px 10px #0007}
+#meta h1{font-size:1.85em;font-weight:700;letter-spacing:-.036em;line-height:1.28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.airtime{display:flex;align-items:center;flex-wrap:wrap;gap:.45em .92em;font-weight:545;color:#e2e2e7;margin-top:.44em}
+#meta .programAttrs{font-size:.87em}
+#upNext{display:flex;align-items:center;padding:.8em 1.15em;gap:.56em;flex:none;font-weight:590}
+.coming{
+  position:absolute;right:.65em;bottom:calc(100% + .9em);padding:.6em;
+  width:min(100%,30em);max-height:52vh;overflow:auto;scrollbar-width:thin;
+  background:var(--panel-bg);backdrop-filter:blur(40px);box-shadow:var(--panel-shadow);
+  border-radius:1.45em;transition:opacity .24s,transform .34s var(--side-ease),display .34s allow-discrete;
+}
+.coming[hidden]{opacity:0;transform:translateY(.64em);pointer-events:none;transition-duration:.2s}
+@starting-style{.coming:not([hidden]){opacity:0;transform:translateY(.8em)}}
+.coming button{width:100%;gap:.9em;padding:.85em;text-align:left;border-radius:.86em}
+.coming button:first-child{font-size:1.1em;font-weight:660;gap:.34em}
+.coming button:hover,.coming button:focus-visible{background:#ffffff17}
+.coming time{color:#c6c6cb;font-variant-numeric:tabular-nums}
+.coming button>span:not(.programAttrs){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.coming .programAttrs{margin-left:auto}
+.desktop #osd{backdrop-filter:blur(42px);background-color:#09090f99}
+.desktop #canvas.modal{background:#07080c55}
+.desktop #notice{top:140px}
+@media(max-height:800px){#filters{margin:12px 0 16px}}
+@media(max-width:790px){
+  #toolbar>div{gap:1px}
+  .guideLink span,#toolbar [data-key=s]{display:none}
+  .guideLink{padding:0 .65em}
+  .dock{font-size:14px;gap:3px;padding:6px 10px}.dock time{margin:0 2px}
+}
+@media(max-width:630px){
+  #toolbar{font-size:14px}
+  #toolbar :is(.deskStation small,.deskStation img){display:none}
+  .dock time,.dock>button:nth-child(3),.dock>button:first-child{display:none}
+  #meta{font-size:13px;padding-inline:.25em}
+  #meta h1{font-size:1.56em}
+}
+@media(max-width:475px){
+  #toolbar :is(.deskStation span,[data-key=d]){display:none}
+  .deskStation{gap:0;margin-inline:0 .45em;padding-left:.45em}.deskStation b{font-size:1.22em}
+  #toolbar>div{padding:.25em}
+  #upNext{font-size:0;padding:12px}#upNext svg{width:19px;height:19px}
+  .dock{padding:4px 6px;gap:0}
+}
+@media(max-width:390px){#toolbar [data-key=p]{display:none}}
+@media(max-height:525px){#toolbar{padding-top:10px}#playback{padding-bottom:10px}#meta{margin-bottom:8px}}
+/* When both bands fit outside the program they can stay visible at rest. */
+@media(max-aspect-ratio:21/20) and (min-height:790px),(max-aspect-ratio:4/5) and (min-height:610px){
+  .desktop #screen:not(:fullscreen) #content{--chrome:1;--position:none;--hit:auto}
+  #toolbar,#playback{background:none}
+}
+.desktop #screen:fullscreen{background:black}
+.desktop #screen:fullscreen :is(#toolbar,#meta){display:none}
+.desktop #screen:fullscreen #playback{padding-bottom:var(--pad)}
+@media(prefers-reduced-motion:reduce){#screen *,#screen{transition:none!important;animation:none!important}}
